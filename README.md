@@ -84,6 +84,8 @@ QuadDir/
 ├── Native/
 │   └── ShellInterop.cs           # shell32 / shlwapi / user32 P/Invoke 선언
 ├── Themes/                       # 6종 XAML ResourceDictionary 테마
+├── tests/QuadDir.Tests/          # xUnit 단위 테스트 (앱 배포본과 분리, 29 tests)
+├── QuadDir.sln                   # 앱 + 테스트 통합 솔루션
 ├── build-portable.ps1            # 단일 파일 배포 스크립트
 └── USER_GUIDE.md                 # 상세 사용자 가이드 및 단축키 치트시트
 ```
@@ -108,11 +110,13 @@ QuadDir/
 - Windows 10 / 11
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 
-### 개발 빌드 및 실행
+### 개발 빌드, 테스트 및 실행
 ```powershell
-dotnet build -c Release
-dotnet run -c Release
+dotnet build QuadDir.sln -c Release
+dotnet test QuadDir.sln -c Release
+dotnet run --project QuadDir.csproj -c Release
 ```
+*(참고: 배포 대상인 `QuadDir.csproj`는 외부 NuGet 패키지 0개 원칙을 유지하며, 단위 테스트 의존성은 `tests/QuadDir.Tests`에만 격리되어 있습니다.)*
 
 ### 단일 실행 파일(`dist\QuadDir.exe`) 배포 빌드
 ```powershell
@@ -126,6 +130,5 @@ dotnet run -c Release
 ---
 
 ## 6. 향후 개선 계획 (Roadmap)
-- `LayoutNode` 분할·병합 및 `ColorCodingService` 규칙 매칭에 대한 xUnit 단위 테스트 프로젝트 추가
 - 대용량 디렉토리(수만 개 파일) 비동기 점진 로딩 및 가상화 벤치마크
 - 데모 GIF / 주요 기능 스크린샷(`docs/assets/`) 추가

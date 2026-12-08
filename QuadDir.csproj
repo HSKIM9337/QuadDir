@@ -17,4 +17,15 @@
 
   <!-- Zero external NuGet dependencies by design for supply-chain security -->
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="QuadDir.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+    <EmbeddedResource Remove="tests\**" />
+    <None Remove="tests\**" />
+    <Page Remove="tests\**" />
+  </ItemGroup>
+
 </Project>
