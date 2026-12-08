@@ -2,8 +2,7 @@
 
 > **Q-Dir 공급망 보안 이슈에 대응해 순수 .NET 8 WPF + Windows 기본 Shell API만으로 직접 설계·구현한 100% 오프라인 멀티패널 파일 탐색기**
 
-<!-- 데모 캡처 추가 위치: 실행 화면 스크린샷 또는 10초 GIF를 docs/assets/demo.gif 에 저장 후 아래 주석 해제 -->
-<!-- ![QuadDir Demo](./docs/assets/demo.gif) -->
+![QuadDir Multi-Pane Dark Mode Preview](./docs/assets/preview.png)
 
 ---
 
@@ -131,4 +130,4 @@ dotnet run --project QuadDir.csproj -c Release
 
 ## 6. 향후 개선 계획 (Roadmap)
 - 대용량 디렉토리(수만 개 파일) 비동기 점진 로딩 및 가상화 벤치마크
-- 데모 GIF / 주요 기능 스크린샷(`docs/assets/`) 추가
+- 단축키 및 드래그 앤 드롭 인터랙션 10초 데모 GIF 추가
